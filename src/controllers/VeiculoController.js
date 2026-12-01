@@ -92,6 +92,24 @@ class VeiculoController {
             return VeiculoController.tratarErro(res, erro);
         }
     }
+
+    static async atualizarKm(req, res) {
+        try {
+            const id_veiculo = parseInt(req.params.id, 10);
+            const novaQuantidadeKm = parseInt(req.body.qt_quilometragem, 10);
+            if (isNaN (novaQuantidadeKm) || novaQuantidadeKm >= 0 || novaQuantidadeKm === "") {
+                return res.status(422).json(VeiculoView.erro("Informe um valor válido.", 422));
+            }
+            const linhasAfetadas = await VeiculoModel.atualiarQuilometragem(id_veiculo, novaQuantidadeKm);
+            if (linhasAfetadas === 0) {
+                return res.status(404).json(VeiculoView.erro("O caminhão não existe.", 404));
+            }
+            const atualizacao = await VeiculoModel.buscarPorId(id_veiculo);
+            return res.status(200).json(VeiculoView.sucesso("Quilometragem atualizada com sucesso.", atualizacao, 200));
+        } catch (erro) {
+            return VeiculoController.tratarErro(res, erro);
+        }
+    }
 }
 
 module.exports = VeiculoController
