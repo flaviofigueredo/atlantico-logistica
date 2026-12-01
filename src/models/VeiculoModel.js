@@ -33,6 +33,13 @@ class VeiculoModel {
         const [resultado] = await pool.execute(sql, valores);
         return resultado.affectedRows;
     }
+
+    static async atualizarQuilometragem(id_veiculo, nova_quilometragem){
+        const sql = "UPDATE tb_veiculos SET qt_quilometragem = ? WHERE id_veiculo = ?";
+        const valores = [nova_quilometragem.qt_quilometragem, id_veiculo];
+        const resultado = await pool.execute(sql, valores);
+        return resultado.affectedRows;
+    }
 }
 
 module.exports = VeiculoModel;
