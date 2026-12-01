@@ -6,6 +6,6 @@ router.get("/veiculos", VeiculoControllers.listar);
 router.get("/veiculos/:id", VeiculoControllers.buscarPorId);
 router.post("/veiculos", VeiculoControllers.cadastrar);
 router.put("/veiculos/:id", VeiculoControllers.substituir);
-router.patch("/veiculos/:id/quilometragem", VeiculoControllers.atualizarKM);
+router.patch("/veiculos/:id/quilometragem", VeiculoControllers.atualizarKm);
 
 module.exports = router;
