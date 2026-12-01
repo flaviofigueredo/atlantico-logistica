@@ -96,11 +96,21 @@ class VeiculoController {
     static async atualizarKm(req, res) {
         try {
             const id_veiculo = parseInt(req.params.id, 10);
-            const novaQuantidadeKm = parseInt(req.body.qt_quilometragem, 10);
-            if (isNaN (novaQuantidadeKm) || novaQuantidadeKm >= 0 || novaQuantidadeKm === "") {
+            if(isNaN(id_veiculo) || id_veiculo <= 0){
+                return res.status(400).json(VeiculoView.erro("Parâmetro inválido", 400));
+            }
+            const novaQuantidadeKm = parseInt((req.body || {}).qt_quilometragem, 10);
+            if (isNaN (novaQuantidadeKm) || novaQuantidadeKm < 0) {
                 return res.status(422).json(VeiculoView.erro("Informe um valor válido.", 422));
             }
-            const linhasAfetadas = await VeiculoModel.atualiarQuilometragem(id_veiculo, novaQuantidadeKm);
+            const veiculoAtual = await VeiculoModel.buscarPorId(id_veiculo);
+            if(!veiculoAtual){
+                return res.status(404).json(VeiculoView.erro("O caminho não existe.", 404));
+            }
+            if (novaQuantidadeKm < veiculoAtual.qt_quilometragem){
+                return res.status(422).json(VeiculoView.erro(`A nova quilometragem (${novaQuantidadeKm}) não pode ser menor que a atual (${veiculoAtual.qt_quilometragem}).`, 422));
+            }
+            const linhasAfetadas = await VeiculoModel.atualizarQuilometragem(id_veiculo, novaQuantidadeKm);
             if (linhasAfetadas === 0) {
                 return res.status(404).json(VeiculoView.erro("O caminhão não existe.", 404));
             }
