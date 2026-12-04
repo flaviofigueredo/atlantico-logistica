@@ -120,6 +120,21 @@ class VeiculoController {
             return VeiculoController.tratarErro(res, erro);
         }
     }
+    static async deletar(req, res) {
+        try {
+            const id_veiculo = parseInt(req.params.id, 10);
+            const linhasAfetadas =  await VeiculoModel.deletarPorId(id_veiculo);
+            if (isNaN(id_veiculo) || id_veiculo <= 0){
+                return res.status(400).json(VeiculoView.erro("Informe um valor válido.", 400));
+            }
+            if (linhasAfetadas === 0) {
+                return res.status(404).json(VeiculoView.erro("Registro não encontrado no banco.", 404));
+            }
+            return res.status(204).end();
+        } catch (erro) {
+            return VeiculoController.tratarErro(res, erro);
+        }
+    }
 }
 
-module.exports = VeiculoController
+module.exports = VeiculoController;
