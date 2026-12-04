@@ -40,6 +40,11 @@ class VeiculoModel {
         const [resultado] = await pool.execute(sql, valores);
         return resultado.affectedRows;
     }
+
+    static async deletarPorId(id_veiculo) {
+        const [resultado] = await pool.execute("DELETE FROM tb_veiculos WHERE id_veiculo = ?", [id_veiculo]);
+        return resultado.affectedRows;
+    }
 }
 
 module.exports = VeiculoModel;
